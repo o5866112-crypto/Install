@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sawad-e-Azam – Download Android App</title>
+<meta name="description" content="Sawad-e-Azam: Quran, prayer times, Qibla, Zakat, tasbih, fatawa audio and more. Free Android app – download the APK.">
+<meta name="theme-color" content="#06201a">
+<meta property="og:title" content="Sawad-e-Azam – Your Deen Companion">
+<meta property="og:description" content="Prayer times, Qibla, Zakat, Tasbih, Fatawa and more. Download the free Android app.">
+<meta property="og:image" content="assets/share.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{--bg:#06201a;--bg2:#0d3f31;--green:#1f7a5c;--gold:#E9C46A;--gold2:#FFF3C4;--ink:#e8f5ef;--mute:#a9cdbf;--card:rgba(255,255,255,.06);--line:rgba(233,196,106,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+.serif{font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+
+/* animated backdrop */
+.bgfx{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 90% 60% at 50% 15%,#1f7a5c 0%,#0d3f31 40%,#06201a 80%)}
+.bgfx::before{content:"";position:absolute;inset:-60px;opacity:.5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='none' stroke='%23E9C46A' stroke-opacity='.10' stroke-width='1.5'><rect x='30' y='30' width='60' height='60'/><rect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/></g></svg>");animation:drift 60s linear infinite}
+@keyframes drift{to{transform:translate(120px,120px)}}
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 10px 3px rgba(255,233,168,.55);animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:translateY(0)}50%{opacity:1;transform:translateY(-14px)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(6,32,26,.62);border-bottom:1px solid rgba(233,196,106,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:21px;letter-spacing:1px;color:var(--gold)}
+.brand img{width:38px;height:38px;border-radius:10px}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:15px;color:var(--mute)}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:17px;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
+.btn.gold{color:#2a1c00;background:linear-gradient(180deg,#FFE9A8,#E4B650 60%,#C99A33);box-shadow:0 10px 30px rgba(233,196,106,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.gold:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(233,196,106,.5)}
+.btn.ghost{color:var(--gold);border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(233,196,106,.12)}
+.btn.sm{padding:10px 20px;font-size:15px}
+.btn svg{width:22px;height:22px}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid var(--gold);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35,1.6);opacity:0}}
+
+/* hero */
+.hero{padding:70px 0 40px;overflow-x:clip}
+html,body{max-width:100%;overflow-x:clip}
+.brand{white-space:nowrap}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.pill{display:inline-block;padding:7px 16px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-size:14px;letter-spacing:.5px;background:rgba(233,196,106,.07)}
+h1{font-family:Georgia,serif;font-size:clamp(40px,6vw,74px);line-height:1.05;margin:20px 0 18px;background:linear-gradient(180deg,var(--gold2),var(--gold) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--mute);max-width:520px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 18px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.meta span::before{content:"✓ ";color:var(--gold)}
+
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:640px}
+.halo{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(246,215,124,.35),transparent 62%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.8}}
+.orbit{position:absolute;width:470px;height:470px;border:1.5px solid rgba(233,196,106,.3);border-radius:50%;animation:spin 40s linear infinite}
+.orbit.o2{width:560px;height:560px;border-style:dashed;border-color:rgba(233,196,106,.2);animation-direction:reverse;animation-duration:70s}
+.orbit::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px 4px rgba(233,196,106,.7)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:relative;width:300px;aspect-ratio:390/844;border-radius:46px;padding:9px;background:linear-gradient(145deg,#454b49,#0b0d0c 40%,#242827);box-shadow:0 0 0 2px #6b6f6d inset,0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(233,196,106,.3);animation:float 6s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:70px;height:4px;border-radius:3px;background:#050607}
+@keyframes float{50%{transform:translateY(-16px) rotate(-1deg)}}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .9s,transform 1.2s}
+.screen img.on{opacity:1;transform:scale(1)}
+.chip{position:absolute;padding:10px 16px;border-radius:16px;background:rgba(6,32,26,.82);border:1px solid var(--line);font-size:14px;color:var(--gold);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+.chip.c1{left:0;top:110px;animation-delay:-1s}.chip.c2{right:-6px;top:260px;animation-delay:-2.5s}.chip.c3{left:14px;bottom:110px;animation-delay:-4s}
+.dots{display:flex;gap:8px;justify-content:center;position:absolute;bottom:-4px}
+.dots b{width:8px;height:8px;border-radius:99px;background:rgba(233,196,106,.3);transition:.4s;cursor:pointer}
+.dots b.on{width:26px;background:var(--gold)}
+
+/* sections */
+section{padding:80px 0}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:13px;text-transform:uppercase;text-align:center}
+h2{font-family:Georgia,serif;font-size:clamp(30px,4.4vw,46px);text-align:center;margin:10px 0 14px;color:var(--gold2)}
+.sub{text-align:center;color:var(--mute);max-width:600px;margin:0 auto 46px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{padding:26px;border-radius:22px;background:var(--card);border:1px solid rgba(233,196,106,.16);transition:transform .35s,border-color .35s,background .35s}
+.card:hover{transform:translateY(-8px);border-color:var(--gold);background:rgba(233,196,106,.07)}
+.ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(145deg,#1f7a5c,#0a3b2c);border:1px solid var(--line);margin-bottom:16px}
+.card h3{font-family:Georgia,serif;font-size:21px;color:var(--gold2);margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+
+/* gallery */
+.gal{display:flex;gap:26px;overflow-x:auto;padding:20px 20px 40px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.gal figure{flex:0 0 auto;scroll-snap-align:center;text-align:center;transition:transform .4s}
+.gal figure:hover{transform:translateY(-10px) scale(1.03)}
+.gal .phone{width:240px;animation:none;border-radius:38px;padding:7px}
+.gal .screen{border-radius:31px}
+.gal .screen img{opacity:1;transform:none;position:static}
+.gal figcaption{margin-top:16px;color:var(--gold);font-family:Georgia,serif;font-size:18px}
+.hint{text-align:center;color:var(--mute);font-size:14px}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{counter-increment:s;position:relative;padding:30px 24px 24px;border-radius:22px;background:var(--card);border:1px solid rgba(233,196,106,.16)}
+.step::before{content:counter(s);position:absolute;top:-18px;left:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 19px Georgia,serif;color:#2a1c00;background:linear-gradient(180deg,#FFE9A8,#C99A33);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.step h3{margin-bottom:6px;color:var(--gold2);font-size:18px}
+.step p{color:var(--mute);font-size:15px}
+
+/* download band */
+.band{text-align:center;padding:60px 24px;border-radius:32px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,rgba(246,215,124,.22),transparent 70%),rgba(255,255,255,.04);position:relative;overflow:hidden}
+.band img{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.5);animation:float 5s ease-in-out infinite}
+.band h2{margin-top:18px}
+.note{max-width:620px;margin:22px auto 0;color:var(--mute);font-size:14px}
+
+/* faq */
+details{max-width:760px;margin:0 auto 12px;border-radius:16px;background:var(--card);border:1px solid rgba(233,196,106,.16);padding:18px 22px}
+summary{cursor:pointer;font-weight:600;color:var(--gold2);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1;transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--mute);font-size:15px}
+footer{padding:40px 0 90px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid rgba(233,196,106,.12)}
+footer .brand{justify-content:center;margin-bottom:10px}
+
+/* mobile sticky download */
+.sticky{display:none}
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:1fr;text-align:center}
+ .lead{margin:auto}.cta,.meta{justify-content:center}
+ .navlinks a:not(.btn){display:none}
+ .stage{min-height:600px}
+ .halo{width:380px;height:380px}.orbit{width:340px;height:340px}.orbit.o2{width:410px;height:410px}
+ .brand{font-size:17px}.brand img{width:32px;height:32px}.btn.sm{padding:9px 16px;font-size:14px;white-space:nowrap}
+ .hero{padding-top:40px}
+ .chip.c1{left:-4px}.chip.c2{right:-4px}
+ .sticky{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transform:translateY(140%);transition:transform .4s}
+ .sticky.show{transform:none}
+ .sticky .btn{width:100%;justify-content:center}
+}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="stars" id="stars"></div>
+
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Sawad-e-Azam logo">SAWAD-E-AZAM</a>
+  <div class="navlinks">
+   <a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#install">How to install</a><a href="#faq">FAQ</a>
+   <a class="btn gold sm" href="sawad-e-azam.apk" download>Download APK</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="pill">Free Android App · Ahle Sunnat wa Jama'at</span>
+   <h1>Your Deen Companion, in your pocket</h1>
+   <p class="lead"><b>Quran, namaz ke auqaat, Qibla, Zakat, tasbih, fatawa audio</b> aur bahut kuch, ek hi app me. Seedha download karo aur istemal shuru karo.</p>
+   <div class="cta">
+    <a class="btn gold pulse" href="sawad-e-azam.apk" download>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+     Download APK
+    </a>
+    <a class="btn ghost" href="#install">How to install</a>
+   </div>
+   <div class="meta"><span>Free</span><span>Android</span><span>~18 MB</span><span>Direct download</span></div>
+  </div>
+  <div class="stage">
+   <div class="halo"></div><div class="orbit"></div><div class="orbit o2"></div>
+   <div class="phone"><div class="screen" id="slides">
+     <img src="assets/home.webp" alt="Home screen" class="on">
+     <img src="assets/prayer.webp" alt="Prayer times" loading="lazy">
+     <img src="assets/qibla.webp" alt="Qibla compass" loading="lazy">
+     <img src="assets/zakat.webp" alt="Zakat calculator" loading="lazy">
+     <img src="assets/tasbih.webp" alt="Tasbih counter" loading="lazy">
+     <img src="assets/names.webp" alt="99 Names of Allah" loading="lazy">
+   </div></div>
+   <div class="chip c1">🕌 Prayer Times</div><div class="chip c2">🧭 Qibla</div><div class="chip c3">📿 Tasbih</div>
+   <div class="dots" id="dots"></div>
+  </div>
+ </div>
+</header>
+
+<section id="features">
+ <div class="wrap">
+  <div class="eyebrow rv">Features</div>
+  <h2 class="rv">Everything for your daily deen</h2>
+  <p class="sub rv">Ek app, sab zaroori cheezein. Simple, saaf aur use karne me aasaan.</p>
+  <div class="grid">
+   <div class="card rv"><div class="ico">🕌</div><h3>Prayer Times</h3><p>Aapki location ke mutabiq namaz ke waqt, live countdown aur azaan reminders.</p></div>
+   <div class="card rv"><div class="ico">🧭</div><h3>Qibla Compass</h3><p>2D, 3D aur AR view ke saath Qibla ki sahi simt, phone buzz ke saath.</p></div>
+   <div class="card rv"><div class="ico">💰</div><h3>Zakat Calculator</h3><p>Sona, chandi aur savings daalo, zakat khud calculate ho jayegi.</p></div>
+   <div class="card rv"><div class="ico">📿</div><h3>Digital Tasbih</h3><p>Zikr ginein, rounds, streak aur 7-din ke stats dekhein.</p></div>
+   <div class="card rv"><div class="ico">✨</div><h3>99 Names of Allah</h3><p>Har naam uske matlab ke saath, aasaani se yaad karein.</p></div>
+   <div class="card rv"><div class="ico">🎧</div><h3>Fatawa Audio</h3><p>Taajushshariah ke Q&amp;A sessions sunein aur apna sawal bhi poochein.</p></div>
+   <div class="card rv"><div class="ico">📖</div><h3>Aqaid &amp; Masail</h3><p>Aqeeda, ibadat aur seerah par asaan articles.</p></div>
+   <div class="card rv"><div class="ico">🗓️</div><h3>Hijri &amp; Tools</h3><p>Hijri date converter, Ilm-e-Tauqeet, Daily Amal aur aur bhi tools.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="screens">
+ <div class="wrap">
+  <div class="eyebrow rv">Screenshots</div>
+  <h2 class="rv">Dekho app andar se</h2>
+  <p class="sub rv">Left-right swipe karein.</p>
+ </div>
+ <div class="gal rv">
+  <figure><div class="phone"><div class="screen"><img src="assets/home.webp" alt="Home" loading="lazy"></div></div><figcaption>Home</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/prayer.webp" alt="Prayer Times" loading="lazy"></div></div><figcaption>Prayer Times</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/qibla.webp" alt="Qibla" loading="lazy"></div></div><figcaption>Qibla</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/zakat.webp" alt="Zakat" loading="lazy"></div></div><figcaption>Zakat</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/tasbih.webp" alt="Tasbih" loading="lazy"></div></div><figcaption>Tasbih</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/names.webp" alt="99 Names" loading="lazy"></div></div><figcaption>99 Names</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/fatawa.webp" alt="Fatawa Audio" loading="lazy"></div></div><figcaption>Fatawa Audio</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/aqaid.webp" alt="Aqaid" loading="lazy"></div></div><figcaption>Aqaid</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/shop.webp" alt="Deen Shop" loading="lazy"></div></div><figcaption>Deen Shop</figcaption></figure>
+  <figure><div class="phone"><div class="screen"><img src="assets/travel.webp" alt="Tours and Travel" loading="lazy"></div></div><figcaption>Tours &amp; Travel</figcaption></figure>
+ </div>
+</section>
+
+<section id="install">
+ <div class="wrap">
+  <div class="eyebrow rv">Install</div>
+  <h2 class="rv">3 aasaan steps me install karein</h2>
+  <p class="sub rv">Ye app Play Store ke bajaye seedha APK se install hota hai.</p>
+  <div class="steps">
+   <div class="step rv"><h3>Download karein</h3><p>"Download APK" button dabayein. Chrome puchhe to "Download anyway" / "Keep" chunein.</p></div>
+   <div class="step rv"><h3>Allow karein</h3><p>File kholne par "Install unknown apps" ki permission maange to browser ke liye allow kar dein.</p></div>
+   <div class="step rv"><h3>Install &amp; Open</h3><p>"Install" dabayein, phir app kholkar istemal shuru karein. In shaa Allah.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="band rv">
+   <img src="assets/logo.png" alt="Sawad-e-Azam">
+   <h2>Abhi download karein</h2>
+   <p class="sub" style="margin-bottom:26px">Free · Android · ~18 MB</p>
+   <a class="btn gold pulse" href="sawad-e-azam.apk" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+    Download Sawad-e-Azam APK
+   </a>
+   <p class="note">Sirf isi page se download karein. Kisi aur source se mili APK par bharosa na karein.</p>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="eyebrow rv">FAQ</div>
+  <h2 class="rv">Aksar puchhe jane wale sawal</h2>
+  <details class="rv"><summary>Kya ye app free hai?</summary><p>Haan, download aur istemal free hai.</p></details>
+  <details class="rv"><summary>"Unknown app" ya "harmful" warning kyun aati hai?</summary><p>Ye app Play Store se nahi, seedha APK file se install hota hai, isliye Android aam taur par ye warning dikhata hai. Download karke "Install anyway" chun sakte hain.</p></details>
+    <details class="rv"><summary>App update kaise karein?</summary><p>Is page se nayi APK download karke purane ke upar install kar dein.</p></details>
+ </div>
+</section>
+
+<footer>
+ <div class="brand"><img src="assets/logo.png" alt="">SAWAD-E-AZAM</div>
+ <p>Ahle Sunnat wa Jama'at ka deeni saathi · © <span id="y"></span></p>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn gold" href="sawad-e-azam.apk" download>⬇ Download APK</a></div>
+
+<script>
+// twinkling stars
+(function(){var s=document.getElementById('stars'),h='';for(var i=0;i<26;i++){h+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;animation-delay:'+(-Math.random()*4)+'s;animation-duration:'+(3+Math.random()*4)+'s"></i>'}s.innerHTML=h})();
+// phone slideshow
+(function(){
+ var imgs=[].slice.call(document.querySelectorAll('#slides img')),dots=document.getElementById('dots'),i=0,t;
+ imgs.forEach(function(_,k){var b=document.createElement('b');if(!k)b.className='on';b.onclick=function(){go(k,true)};dots.appendChild(b)});
+ function go(n,reset){imgs[i].classList.remove('on');dots.children[i].classList.remove('on');i=n%imgs.length;imgs[i].classList.add('on');dots.children[i].classList.add('on');if(reset){clearInterval(t);t=setInterval(function(){go(i+1)},3200)}}
+ t=setInterval(function(){go(i+1)},3200);
+})();
+// reveal on scroll
+(function(){
+ var els=document.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(e,k){e.style.transitionDelay=((k%4)*80)+'ms';io.observe(e)});
+})();
+// sticky mobile download bar after hero
+(function(){var s=document.getElementById('sticky');addEventListener('scroll',function(){s.classList.toggle('show',scrollY>600)},{passive:true})})();
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
